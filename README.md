@@ -3,7 +3,7 @@
 An offline web app for studying Boeing airliners: 787-9, 777-300ER, 777-9, 737-800, 737 MAX 8, 747-8, 757-200 and 767-300ER.
 
 - **Aircraft:** scale drawings with selectable parts, specifications, systems, variants and accident case studies
-- **Science:** 12 lessons, 10 with an interactive lab or comparison
+- **Science:** 12 lessons, 9 with an interactive lab or comparison
 - **Compare:** two aircraft overlaid at the same scale
 - **Practice:** quizzes and flashcards that come back on a schedule
 
