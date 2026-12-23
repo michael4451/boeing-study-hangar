@@ -25,7 +25,7 @@ function home(){
     <g class="cl"><path d="M520 590q30-96 140-74q60-92 190-50q90-74 190 2q100-34 150 48q60 10 70 90H520z"/><path d="M-60 600q40-70 130-50q60-60 150-16q80-10 100 76z"/></g>
     <g class="shade" transform="translate(905 350) rotate(-62) scale(8.6) translate(0 -31)">${planeMarkup(hero)}</g><g transform="translate(850 262) rotate(-62) scale(8.6) translate(0 -31)">${planeMarkup(hero)}</g></svg>
     <div class="wrap"><h1>Learn how Boeing airliners work</h1><p>Eight aircraft drawn from their real dimensions, twelve lessons on the science behind them, and practice that remembers what you know.</p>
-    <div class="acts"><a class="btn" href="#/aircraft/787-9">Start with the 787</a><a class="btn alt" href="#/science/lift">First lesson</a></div></div></section>
+    <div class="acts"><a class="btn" href="#/aircraft/787-9">Start with the 787</a><a class="btn alt" href="#/model/787-9">Explore it in 3D</a><a class="btn alt" href="#/science/lift">First lesson</a></div></div></section>
   <section class="wrap"><div class="prog"><a href="#/science"><b>${done} of ${LESSONS.length}</b> lessons finished</a><a href="#/practice"><b>${due}</b> flashcards due</a><a href="#/practice"><b>${store.answered?Math.round(store.correct/store.answered*100)+'%':'No'}</b> ${store.answered?'of quiz answers right':'quizzes taken yet'}</a></div>
   <h2>Choose an aircraft</h2><p>All drawn to the same scale.</p><div class="fleet">${sorted.map(a=>`<a href="#/aircraft/${a.id}"><svg viewBox="-36 0 72 78" aria-hidden="true">${planeMarkup(a)}</svg><b>${a.name}</b><span>${a.role}</span><span>${fmt.len(a.len)} long, ${a.seats} seats</span></a>`).join('')}</div></section>`;
 }
@@ -46,7 +46,7 @@ function aircraft(id){
     ${keys.map((k,i)=>`<g class="hot" role="button" tabindex="0" data-part="${k}" aria-label="${PARTS[k]}" transform="translate(${p.at[k].map(v=>v.toFixed(2)).join(' ')})"><circle r="${R*1.5}" class="hit"/><circle r="${R}"/><text y="${R*.38}" font-size="${R*1.1}">${i+1}</text></g>`).join('')}
     <g class="dim" font-size="${a.span*.036}"><path d="M${-a.span/2} ${a.len+4}H${a.span/2}M${-a.span/2} ${a.len+3}v2M${a.span/2} ${a.len+3}v2"/><text x="0" y="${a.len+7}">Span ${fmt.len(a.span)}${a.fold?', '+fmt.len(a.fold)+' folded':''}</text></g></svg></div>
    <div class="info"><h1>${a.name}</h1><p>${a.intro}</p><div class="part" id="part" aria-live="polite"></div>
-   <div class="chips">${keys.map((k,i)=>`<button type="button" data-part="${k}">${i+1} ${PARTS[k]}</button>`).join('')}</div></div></div></section>
+   <div class="chips">${keys.map((k,i)=>`<button type="button" data-part="${k}">${i+1} ${PARTS[k]}</button>`).join('')}</div><div class="acts"><a class="btn" href="#/model/${a.id}">Open the 3D model</a></div></div></div></section>
   <section class="wrap"><dl class="keys">${[['Range',fmt.dist(a.range)],['Take-off weight',fmt.mass(a.mtow)],['Typical seats',a.seats],['Cruise','Mach '+a.mach]].map(([k,v])=>`<div><dd>${v}</dd><dt>${k}</dt></div>`).join('')}</dl>
   <div class="cols"><div><h2>Specifications</h2><table><tbody><tr><th scope="row">Role</th><td>${a.role}</td></tr><tr><th scope="row">Status</th><td>${a.status}</td></tr><tr><th scope="row">History</th><td>${a.first}. Service: ${a.service}</td></tr><tr><th scope="row">Built</th><td>${a.built}</td></tr><tr><th scope="row">Engines</th><td>${a.n} × ${a.engine}</td></tr>${METRICS.filter(m=>!['Typical seats','Range','Maximum take-off weight','Cruise Mach number'].includes(m[0])).map(([k,f,g])=>`<tr><th scope="row">${k}</th><td>${g(f(a))}</td></tr>`).join('')}</tbody></table><p class="note">Engine figures are for the ${a.eng}.</p></div>
   <div><h2>Inside the cabin</h2>${section(a)}<p class="note">Typical economy layout ${a.abreast}, cabin width to scale, with a person 1.75 m tall. ${a.upper?'The upper deck covers only the front of the aircraft. ':''}Simplified shape.</p></div></div>
@@ -54,14 +54,14 @@ function aircraft(id){
   <h2>Variants</h2><div class="scroll"><table class="var"><thead><tr><th>Model</th><th>Length</th><th>Seats</th><th>Range</th><th>Notes</th></tr></thead><tbody>${a.variants.map(v=>`<tr>${v.map((c,i)=>i?`<td>${conv(c)}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>
   <h2>Engineering case studies</h2><div class="cases">${a.cases.map(([k,v])=>`<article><h3>${k}</h3><p>${v}</p></article>`).join('')}</div>
   <h2>Keep going</h2><div class="acts"><a class="btn" href="#/quiz/${a.id}">Quiz me on the ${a.name}</a><a class="btn alt" href="#/compare/${a.id}/${a.id==='787-9'?'777-300ER':'787-9'}">Compare it</a>${rel.map(r=>`<a class="btn alt" href="#/science/${r}">${LESSONS.find(l=>l.id===r).title}</a>`).join('')}</div></section>`;
-  const pick=k=>{$('part').innerHTML=`<h2>${PARTS[k]}</h2><p>${a.parts[k]}</p>`;main.querySelectorAll('[data-part]').forEach(e=>{const on=e.dataset.part===k;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on);});};
+  const pick=k=>{$('part').innerHTML=`<h2>${PARTS[k]}</h2><p>${a.parts[k]}</p><p><a href="#/model/${a.id}/${{nose:'deck',tip:'wing'}[k]||k}${k==='tip'?'/tip':''}">Examine it in 3D</a></p>`;main.querySelectorAll('[data-part]').forEach(e=>{const on=e.dataset.part===k;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on);});};
   main.querySelectorAll('[data-part]').forEach(e=>{e.addEventListener('click',()=>pick(e.dataset.part));if(e.tagName==='g')e.addEventListener('keydown',v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();pick(e.dataset.part);}});});
   pick('wing');
 }
 
 function science(){
   const groups=[...new Set(LESSONS.map(l=>l.group))];
-  main.innerHTML=`<section class="band"><div class="wrap"><h1>The science of flight</h1><p>Twelve short lessons. Ten have something to move, test or compare.</p></div></section><section class="wrap">${groups.map(g=>`<h2>${g}</h2><ul class="less">${LESSONS.filter(l=>l.group===g).map(l=>`<li><a href="#/science/${l.id}"><b>${l.title}</b><span>${l.key}</span><em>${store.read[l.id]?'Finished':l.lab?'Interactive':'Reading'}</em></a></li>`).join('')}</ul>`).join('')}</section>`;
+  main.innerHTML=`<section class="band"><div class="wrap"><h1>The science of flight</h1><p>Twelve short lessons. Nine have something to move, test or compare.</p></div></section><section class="wrap">${groups.map(g=>`<h2>${g}</h2><ul class="less">${LESSONS.filter(l=>l.group===g).map(l=>`<li><a href="#/science/${l.id}"><b>${l.title}</b><span>${l.key}</span><em>${store.read[l.id]?'Finished':l.lab?'Interactive':'Reading'}</em></a></li>`).join('')}</ul>`).join('')}</section>`;
 }
 function lesson(id){
   const i=LESSONS.findIndex(l=>l.id===id), l=LESSONS[i]; if(!l) return missing(); const nx=LESSONS[i+1], lab=l.lab&&LABS[l.lab];
@@ -147,7 +147,7 @@ function compare(x,y){
 
 let lastQ='';
 function search(){
-  const idx=[...AIRCRAFT.flatMap(a=>[[a.name,a.intro,'#/aircraft/'+a.id,'Aircraft'],...a.systems.map(([k,v])=>[a.name+': '+k,v,'#/aircraft/'+a.id,'Systems']),...a.cases.map(([k,v])=>[k,v,'#/aircraft/'+a.id,'Case study'])]),...LESSONS.map(l=>[l.title,l.key+' '+l.body.replace(/<[^>]+>/g,' '),'#/science/'+l.id,'Lesson']),...GLOSSARY.map(([t,d])=>[t,d,'','Glossary'])];
+  const idx=[...AIRCRAFT.flatMap(a=>[[a.name,a.intro,'#/aircraft/'+a.id,'Aircraft'],...a.systems.map(([k,v])=>[a.name+': '+k,v,'#/aircraft/'+a.id,'Systems']),...a.cases.map(([k,v])=>[k,v,'#/aircraft/'+a.id,'Case study'])]),...Object.entries(INFO).map(([k,v])=>{const a=byId('787-9'),f=t=>typeof t==='function'?t(a,M3[a.id]):t,n=PART_VIEW[k];return n&&[f(v[0]),f(v[1]),'#/model/787-9/'+n+'/'+k,'3D model, 787-9'];}).filter(Boolean),...LESSONS.map(l=>[l.title,l.key+' '+l.body.replace(/<[^>]+>/g,' '),'#/science/'+l.id,'Lesson']),...GLOSSARY.map(([t,d])=>[t,d,'','Glossary'])];
   main.innerHTML=`<section class="band"><div class="wrap"><h1>Search and glossary</h1><label class="find" for="sq"><span>Find an aircraft, system, idea or accident</span><input id="sq" type="search" autocomplete="off" placeholder="Try bleed air, sweep or battery"></label></div></section><section class="wrap"><p id="cnt" role="status"></p><div id="res" class="res"></div></section>`;
   const run=()=>{lastQ=$('sq').value;const t=lastQ.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const hit=(t.length?idx.filter(r=>t.every(w=>(r[0]+' '+r[1]).toLowerCase().includes(w))).sort((a,b)=>t.every(w=>b[0].toLowerCase().includes(w))-t.every(w=>a[0].toLowerCase().includes(w))):idx.filter(r=>r[3]==='Glossary'));
@@ -160,19 +160,24 @@ function missing(){main.innerHTML='<section class="wrap quiz"><h1>Page not found
 let first=true, prev='';
 function route(keep){
   if(location.hash==='#main') return;
-  const [,p='',x,y]=(location.hash||'#/').split('/').map(decodeURIComponent);
-  ({'':home,aircraft:()=>aircraft(x),science:()=>x?lesson(x):science(),compare:()=>compare(x,y),practice,cards,quiz:()=>quiz(x),search}[p]||missing)();
+  const [,p='',x,y,z]=(location.hash||'#/').split('/').map(decodeURIComponent);
+  Model3D.close();
+  ({'':home,aircraft:()=>aircraft(x),model:()=>Model3D.page(x,y,z),science:()=>x?lesson(x):science(),compare:()=>compare(x,y),practice,cards,quiz:()=>quiz(x),search}[p]||missing)();
   $('units').textContent=us()?'US units':'Metric'; const top={aircraft:'',cards:'practice',quiz:'practice'}[p]??p;
   document.querySelectorAll('nav a').forEach(n=>n.getAttribute('href')==='#/'+top?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
   const h=main.querySelector('h1'); document.title=(p&&h?h.textContent+' | ':'')+'Boeing study hangar';
-  if(keep!==true&&!(p==='compare'&&prev==='compare')){scrollTo(0,0);if(!first)main.focus({preventScroll:true});} first=false; prev=p;
+  if(keep!==true&&!(p==='compare'&&prev==='compare')){scrollTo(0,0);$('page').scrollTop=0;if(!first)main.focus({preventScroll:true});} first=false; prev=p;
 }
-$('units').onclick=()=>{store.units=us()?'metric':'us';save();if(!/^#\/(quiz|cards)/.test(location.hash))route(true);else $('units').textContent=us()?'US units':'Metric';};
+$('units').onclick=()=>{store.units=us()?'metric':'us';save();if(/^#\/model/.test(location.hash)){$('units').textContent=us()?'US units':'Metric';Model3D.refresh();}else if(!/^#\/(quiz|cards)/.test(location.hash))route(true);else $('units').textContent=us()?'US units':'Metric';};
 document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus();};
 addEventListener('hashchange',route); route();
 
 /* Offline support */
 const off=t=>{$('off').textContent=t;};
 if(location.protocol==='file:') off('Opened from a file, so it already works offline.');
-else if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>off('Saved on this device. It works without internet.')).catch(()=>off('Offline storage isn’t available in this browser.'));}
+else if('serviceWorker' in navigator){
+  // When a new version takes over, show it at once unless the reader has already started
+  const had=!!navigator.serviceWorker.controller;let used=false;for(const e of ['pointerdown','keydown'])addEventListener(e,()=>{used=true;},{once:true});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!used)location.reload();});
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>off('Saved on this device. It works without internet.')).catch(()=>off('Offline storage isn’t available in this browser.'));}
 else off('Offline storage isn’t available in this browser.');

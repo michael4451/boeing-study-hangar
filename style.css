@@ -3,7 +3,11 @@
 --head:Bahnschrift,"DIN Alternate","Avenir Next","Roboto Condensed","Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}html{height:100%}
 body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
-main{flex:1}main:focus-visible{outline:0}.wrap{width:100%;max-width:1240px;margin:auto;padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
+#page{flex:1 0 auto;display:flex;flex-direction:column}
+/* iPadOS blurs whatever scrolls under its status bar. So on iPad and iPhone only #page scrolls, below the header,
+   and the Home Screen app keeps a plain band of header colour at the top for the blur to fall on. */
+.ios{background:var(--sky)}.ios body{height:100dvh;min-height:0;overflow:hidden;-webkit-text-size-adjust:100%}.ios header{flex:none}.ios #page{flex:1 1 0;overflow-y:auto;overflow-x:hidden;background:var(--bg)}.app header{padding-top:46px}
+main{flex:1 0 auto}main:focus-visible{outline:0}.wrap{width:100%;max-width:1240px;margin:auto;padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
 h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0;font-weight:600;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:28px;margin:52px 0 14px}h3{font-size:20px}p{margin:.6em 0;max-width:68ch}a{color:var(--link)}
 :focus-visible{outline:3px solid var(--c1);outline-offset:2px}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:10px;z-index:9}
 header{background:var(--sky);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:4px max(4vw,16px)}header a,header button{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}
@@ -42,3 +46,12 @@ button,select,input{font:inherit;color:inherit}header button{background:none;bor
 footer{border-top:1px solid var(--line);font-size:14.5px;color:var(--mut);padding:14px 0 22px}#off{color:var(--ink);font-weight:600}
 @media(max-width:800px){nav{order:3;width:100%;margin:0 -8px}nav{gap:0;justify-content:space-between}nav a{padding:0 7px;font-size:16px}.acft .two,.cols,.labgrid,.mats{grid-template-columns:minmax(0,1fr)}.keys{grid-template-columns:1fr 1fr}.draw svg{max-height:62vh}.hero{min-height:0;flex-direction:column}.hero .wrap{order:-1;margin:0 auto;padding-block:32px 0}.hero .sky{position:static;height:330px}.lab{padding:16px}.fleet{grid-template-columns:1fr 1fr;gap:14px}.fleet svg{padding:8px}}
 @media(max-width:520px){.routes div{grid-template-columns:1fr auto;gap:4px 12px}.routes i{grid-row:2;grid-column:1/-1}.bar{grid-template-columns:6.4em 1fr 6em;gap:8px;font-size:14.5px}.view text{font-size:21px}}
+.m3{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,380px)}.stage{position:sticky;top:0;height:calc(100vh - 54px);height:calc(100dvh - 54px);min-height:420px;background:linear-gradient(185deg,#2f6ea6,#a9cde6 62%,#dbe8f0)}.app .stage{height:calc(100dvh - 96px)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px;-webkit-user-select:none;user-select:none}.stage canvas:active{cursor:grabbing}.m3t{position:absolute;left:18px;top:14px;margin:0;color:#fff;font:600 22px var(--head);pointer-events:none;text-shadow:0 1px 5px #0f3c69}
+.m3v{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}.m3v button{pointer-events:auto;min-height:44px;min-width:44px;padding:0 12px;border:1px solid #0f3c6940;border-radius:6px;background:#fff;color:#0f3c69;cursor:pointer}.m3v button:hover{background:#e6f1f9}
+.m3s{padding:22px 22px 40px}.m3s h1{font-size:30px;margin-bottom:12px}.m3s h3{margin:22px 0 8px}.m3s .chips{gap:8px;margin:12px 0}.m3i{border-top:1px solid var(--line);padding-top:16px;margin-top:16px;min-height:170px}.m3i h2{font-size:23px;margin:0}.m3s small{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+@media(max-width:900px){.m3{grid-template-columns:minmax(0,1fr)}.stage,.app .stage{height:52vh;height:52dvh;min-height:300px;z-index:2}.m3v{gap:5px;bottom:8px;left:8px;right:8px}.m3v button{padding:0 9px}}
+.part a{color:#0f4c86}
+@media(max-width:900px){header{gap:0 10px}nav{gap:0}nav a{padding:0 8px}}
+@media(max-width:520px){.m3v button{padding:0 6px;min-width:36px;font-size:15px}.m3v{gap:4px}}
+@media(max-width:420px){nav a{padding:0 4px;font-size:15px}}

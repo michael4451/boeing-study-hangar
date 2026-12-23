@@ -20,7 +20,7 @@ function planform(a){
   const engines=a.ex.flatMap(x=>[x,-x].map(X=>{const f=le(x)-el*.74; return [[X-d*.42,f],[X+d*.42,f],[X+d*.5,f+el*.25],[X+d*.42,f+el*.8],[X+d*.27,f+el],[X-d*.27,f+el],[X-d*.42,f+el*.8],[X-d*.5,f+el*.25]];}));
   const e=a.ex[a.ex.length-1];
   return {body,wings:[right,mir(right)],tails:[tail,mir(tail)],engines,fin:[[0,hy-a.w*.45],[.22,hy+ch*.5],[0,L*.985],[-.22,hy+ch*.5]],
-    winglet:a.tip==='winglet'?[s,le(s),ct]:null, foldX:a.fold?a.fold/2:null, foldY:a.fold?[le(a.fold/2)-.6,le(a.fold/2)+ct*1.35]:null, area:area(ck),
+    winglet:a.tip==='winglet'?[s,le(s),ct]:null, foldX:a.fold?a.fold/2:null, foldY:a.fold?[le(a.fold/2)-.6,le(a.fold/2)+ct*1.35]:null, area:area(ck),g:{s,se,yk,ck,ct,cr,y0,t,le,ch,th,hy,d,el},
     at:{nose:[0,a.w*.55],body:[0,L*.72],wing:[-s*.55,le(s*.55)+ck*.32],tip:[-s*.965,le(s*.965)+ct*.4],engine:[e,le(e)-el*.4],tail:[a.ht*.3,hy+a.ht*.3*th+ch*.32]}};
 }
 const pts=p=>p.map(q=>q.map(v=>v.toFixed(2)).join(',')).join(' ');
